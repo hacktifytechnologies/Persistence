@@ -1,0 +1,16 @@
+id: t1505-003-php-web-shell
+name: T1505.003 Web Shell Setup
+description: Plants disguised PHP web shells in the Apache web root for T1505.003
+tactic: persistence
+technique_id: T1505
+technique_name: Server Software Component
+sub_technique: "Web Shell"
+tag: "mitre"
+executors:
+  - name: sh
+    platform: linux
+    command: |
+      git clone https://github.com/hacktifytechnologies/Persistence /tmp/PE-challenges 2>/dev/null || git -C /tmp/PE-challenges pull --quiet
+      bash /tmp/PE-challenges/T1505.003-PHP_Web_Shell/setup.sh
+    payloads: []
+    parsers: []
