@@ -1,0 +1,16 @@
+id: t1176-browser-extension-persistence
+name: T1176 Browser Extensions Setup
+description: Deploys malicious Chrome/Edge extension via policy registry keys for T1176
+tactic: persistence
+technique_id: T1176
+technique_name: Browser Extensions
+sub_technique: ""
+tag: "mitre"
+executors:
+  - name: psh
+    platform: windows
+    command: |
+      if (-not (Test-Path "C:\Temp\PE-challenges")) { git clone https://github.com/hacktifytechnologies/Persistence "C:\Temp\PE-challenges" } else { git -C "C:\Temp\PE-challenges" pull --quiet }
+      powershell -ExecutionPolicy Bypass -File "C:\Temp\PE-challenges\T1176-Browser_Extension_Persistence\setup.ps1"
+    payloads: []
+    parsers: []
