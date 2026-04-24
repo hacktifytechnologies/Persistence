@@ -1,0 +1,16 @@
+id: t1543-002-systemd-persistence
+name: T1543.002 Systemd Service Setup
+description: Installs a fake-looking systemd service for persistence discovery (T1543.002)
+tactic: persistence
+technique_id: T1543
+technique_name: Create or Modify System Process
+sub_technique: "Systemd Service"
+tag: "mitre"
+executors:
+  - name: sh
+    platform: linux
+    command: |
+      git clone https://github.com/hacktifytechnologies/Persistence /tmp/PE-challenges 2>/dev/null || git -C /tmp/PE-challenges pull --quiet
+      bash /tmp/PE-challenges/T1543.002-Systemd_Service_Persistence/setup.sh
+    payloads: []
+    parsers: []
