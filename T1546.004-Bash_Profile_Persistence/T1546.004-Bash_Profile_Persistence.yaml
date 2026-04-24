@@ -1,0 +1,16 @@
+id: t1546-004-bash-profile-persistence
+name: T1546.004 Unix Shell Configuration Modification Setup
+description: Injects hidden commands into shell profile files for T1546.004
+tactic: persistence
+technique_id: T1546
+technique_name: Event Triggered Execution
+sub_technique: "Unix Shell Configuration Modification"
+tag: "mitre"
+executors:
+  - name: sh
+    platform: linux
+    command: |
+      git clone https://github.com/hacktifytechnologies/Persistence /tmp/PE-challenges 2>/dev/null || git -C /tmp/PE-challenges pull --quiet
+      bash /tmp/PE-challenges/T1546.004-Bash_Profile_Persistence/setup.sh
+    payloads: []
+    parsers: []
