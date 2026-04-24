@@ -1,0 +1,16 @@
+id: t1098-004-ssh-authkeys-persistence
+name: T1098.004 SSH Authorized Keys Setup
+description: Plants an attacker SSH key in authorized_keys for T1098.004 detection/persistence demo
+tactic: persistence
+technique_id: T1098
+technique_name: Account Manipulation
+sub_technique: "SSH Authorized Keys"
+tag: "mitre"
+executors:
+  - name: sh
+    platform: linux
+    command: |
+      git clone https://github.com/hacktifytechnologies/Persistence /tmp/PE-challenges 2>/dev/null || git -C /tmp/PE-challenges pull --quiet
+      bash /tmp/PE-challenges/T1098.004-SSH_Authorized_Keys_Persistence/setup.sh
+    payloads: []
+    parsers: []
