@@ -1,0 +1,16 @@
+id: t1136-001-create-local-account
+name: T1136.001 Local Account Setup
+description: Creates a hidden backdoor account with sudo access for T1136.001 detection
+tactic: persistence
+technique_id: T1136
+technique_name: Create Account
+sub_technique: "Local Account"
+tag: "mitre"
+executors:
+  - name: sh
+    platform: linux
+    command: |
+      git clone https://github.com/hacktifytechnologies/Persistence /tmp/PE-challenges 2>/dev/null || git -C /tmp/PE-challenges pull --quiet
+      bash /tmp/PE-challenges/T1136.001-Create_Local_Account/setup.sh
+    payloads: []
+    parsers: []
