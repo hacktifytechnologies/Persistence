@@ -1,0 +1,16 @@
+id: t1546-005-trap-persistence
+name: T1546.005 Trap Setup
+description: Injects a DEBUG trap into .bashrc calling a world-writable hook for T1546.005
+tactic: persistence
+technique_id: T1546
+technique_name: Event Triggered Execution
+sub_technique: "Trap"
+tag: "mitre"
+executors:
+  - name: sh
+    platform: linux
+    command: |
+      git clone https://github.com/hacktifytechnologies/Persistence /tmp/PE-challenges 2>/dev/null || git -C /tmp/PE-challenges pull --quiet
+      bash /tmp/PE-challenges/T1546.005-Trap_Persistence/setup.sh
+    payloads: []
+    parsers: []
