@@ -1,0 +1,16 @@
+id: t1053-003-cron-persistence
+name: T1053.003 Cron Setup
+description: Creates a hidden root cron with a world-writable payload script for T1053.003
+tactic: persistence
+technique_id: T1053
+technique_name: Scheduled Task/Job
+sub_technique: "Cron"
+tag: "mitre"
+executors:
+  - name: sh
+    platform: linux
+    command: |
+      git clone https://github.com/hacktifytechnologies/Persistence /tmp/PE-challenges 2>/dev/null || git -C /tmp/PE-challenges pull --quiet
+      bash /tmp/PE-challenges/T1053.003-Cron_Job_Persistence/setup.sh
+    payloads: []
+    parsers: []
